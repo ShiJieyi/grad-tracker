@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>推免日程与申请记录</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Daily Tracker for Graduate Recommendation</p>
+          <h1>推免进度总控台</h1>
+          <p class="hero-text">
+            记录每天做了什么，盯住论文、绩点、英语、夏令营投递和文书准备。
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-stat">
+            <span>今天日期</span>
+            <strong id="todayLabel"></strong>
+          </div>
+          <div class="hero-stat">
+            <span>连续记录</span>
+            <strong id="streakLabel">0 天</strong>
+          </div>
+          <button id="exportBtn" class="ghost-btn">导出备份</button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel panel-wide">
+          <div class="section-head">
+            <div>
+              <h2>今日记录</h2>
+              <p>把当天推进的任务、耗时和状态写下来。</p>
+            </div>
+          </div>
+          <form id="dailyForm" class="grid-form">
+            <label>
+              日期
+              <input type="date" id="dailyDate" required />
+            </label>
+            <label>
+              今日重点
+              <input
+                type="text"
+                id="dailyFocus"
+                placeholder="例如：论文实验补图、操作系统复习第二章"
+                required
+              />
+            </label>
+            <label class="span-2">
+              完成了什么
+              <textarea
+                id="dailyDone"
+                rows="3"
+                placeholder="写下今天实际完成的内容"
+                required
+              ></textarea>
+            </label>
+            <label>
+              耗时（小时）
+              <input
+                type="number"
+                id="dailyHours"
+                min="0"
+                step="0.5"
+                placeholder="3.5"
+              />
+            </label>
+            <label>
+              心情 / 状态
+              <select id="dailyMood">
+                <option value="高效">高效</option>
+                <option value="稳定">稳定</option>
+                <option value="有点焦虑">有点焦虑</option>
+                <option value="需要调整">需要调整</option>
+              </select>
+            </label>
+            <label class="span-2">
+              明日计划
+              <textarea
+                id="dailyNext"
+                rows="2"
+                placeholder="给明天留下明确的起点"
+              ></textarea>
+            </label>
+            <button type="submit" class="primary-btn">保存今日记录</button>
+          </form>
+          <div id="dailyList" class="card-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h2>论文主线</h2>
+              <p>目标总共 3 篇，可记录论坛、阶段和截止时间。</p>
+            </div>
+          </div>
+          <form id="paperForm" class="stack-form">
+            <input type="text" id="paperTitle" placeholder="论文题目 / 方向" required />
+            <input type="text" id="paperVenue" placeholder="目标论坛 / 会议 / 期刊" />
+            <div class="row-2">
+              <select id="paperStage">
+                <option value="构思">构思</option>
+                <option value="实验中">实验中</option>
+                <option value="写作中">写作中</option>
+                <option value="修改中">修改中</option>
+                <option value="已投稿">已投稿</option>
+              </select>
+              <input type="date" id="paperDeadline" />
+            </div>
+            <textarea id="paperNotes" rows="2" placeholder="备注：当前卡点、下一步"></textarea>
+            <button type="submit" class="primary-btn">新增论文任务</button>
+          </form>
+          <div id="paperList" class="card-list compact"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h2>专业课复习</h2>
+              <p>第六学期课程、开闭卷、目标分数与题库情况。</p>
+            </div>
+          </div>
+          <form id="courseForm" class="stack-form">
+            <input type="text" id="courseName" placeholder="课程名称" required />
+            <div class="row-2">
+              <select id="courseExamType">
+                <option value="闭卷">闭卷</option>
+                <option value="开卷">开卷</option>
+              </select>
+              <input type="text" id="courseGoal" placeholder="目标分数 / 目标绩点" />
+            </div>
+            <div class="row-2">
+              <select id="courseProgress">
+                <option value="未开始">未开始</option>
+                <option value="第一轮">第一轮</option>
+                <option value="第二轮">第二轮</option>
+                <option value="冲刺">冲刺</option>
+                <option value="完成">完成</option>
+              </select>
+              <select id="courseBank">
+                <option value="无题库">无题库</option>
+                <option value="有题库">有题库</option>
+              </select>
+            </div>
+            <textarea id="courseNotes" rows="2" placeholder="重点章节 / 易错点 / 老师要求"></textarea>
+            <button type="submit" class="primary-btn">新增课程</button>
+          </form>
+          <div id="courseList" class="card-list compact"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h2>英语准备</h2>
+              <p>雅思与面试英语两条线并行推进。</p>
+            </div>
+          </div>
+          <form id="englishForm" class="stack-form">
+            <input type="text" id="englishTask" placeholder="任务名称，例如雅思口语 Part 2" required />
+            <div class="row-2">
+              <select id="englishType">
+                <option value="雅思">雅思</option>
+                <option value="面试英语">面试英语</option>
+              </select>
+              <select id="englishStatus">
+                <option value="待开始">待开始</option>
+                <option value="进行中">进行中</option>
+                <option value="已完成">已完成</option>
+              </select>
+            </div>
+            <textarea id="englishNotes" rows="2" placeholder="资料来源、薄弱点、练习频率"></textarea>
+            <button type="submit" class="primary-btn">新增英语任务</button>
+          </form>
+          <div id="englishList" class="card-list compact"></div>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="section-head">
+            <div>
+              <h2>院校投递</h2>
+              <p>追踪院校、学院、材料、截止日期和通知时间。</p>
+            </div>
+          </div>
+          <form id="applicationForm" class="grid-form">
+            <label>
+              院校名称
+              <input type="text" id="applicationSchool" required />
+            </label>
+            <label>
+              学院 / 专业
+              <input type="text" id="applicationCollege" required />
+            </label>
+            <label class="span-2">
+              投递材料
+              <input
+                type="text"
+                id="applicationMaterials"
+                placeholder="例如：成绩单、排名证明、个人陈述、专家推荐信"
+              />
+            </label>
+            <label>
+              截止日期
+              <input type="date" id="applicationDeadline" />
+            </label>
+            <label>
+              通知日期
+              <input type="date" id="applicationNotice" />
+            </label>
+            <label>
+              申请状态
+              <select id="applicationStatus">
+                <option value="准备中">准备中</option>
+                <option value="待提交">待提交</option>
+                <option value="已提交">已提交</option>
+                <option value="待通知">待通知</option>
+                <option value="入营">入营</option>
+                <option value="未入营">未入营</option>
+              </select>
+            </label>
+            <label class="span-2">
+              备注
+              <textarea
+                id="applicationNotes"
+                rows="2"
+                placeholder="官网链接、老师联系情况、面试安排等"
+              ></textarea>
+            </label>
+            <button type="submit" class="primary-btn">新增投递记录</button>
+          </form>
+          <div id="applicationList" class="table-wrap"></div>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="section-head">
+            <div>
+              <h2>文书与材料收纳</h2>
+              <p>你可以把材料准备情况、版本和存放位置统一记录下来。</p>
+            </div>
+          </div>
+          <form id="documentForm" class="grid-form">
+            <label>
+              材料名称
+              <input type="text" id="documentName" placeholder="例如：中文简历" required />
+            </label>
+            <label>
+              当前状态
+              <select id="documentStatus">
+                <option value="未开始">未开始</option>
+                <option value="整理中">整理中</option>
+                <option value="待修改">待修改</option>
+                <option value="已完成">已完成</option>
+              </select>
+            </label>
+            <label>
+              版本 / 日期
+              <input type="text" id="documentVersion" placeholder="例如：v2 / 5月版" />
+            </label>
+            <label>
+              存放位置
+              <input type="text" id="documentLocation" placeholder="例如：iCloud/推免/文书" />
+            </label>
+            <label class="span-2">
+              备注
+              <textarea
+                id="documentNotes"
+                rows="2"
+                placeholder="哪些院校需要定制、还差什么附件"
+              ></textarea>
+            </label>
+            <button type="submit" class="primary-btn">新增材料</button>
+          </form>
+          <div id="documentList" class="card-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="itemActionsTemplate">
+      <div class="item-actions">
+        <button type="button" class="secondary-btn" data-action="toggle">切换状态</button>
+        <button type="button" class="danger-btn" data-action="delete">删除</button>
+      </div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
